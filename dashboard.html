@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College TMS Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+    <nav class="navbar">
+
+<div class="nav-left">
+College TMS
+</div>
+
+<div class="nav-right">
+<a href="mycourses.html">My Courses</a>
+
+<button onclick="logout()">Logout</button>
+</div>
+
+</nav>
+<div class="dashboard-container">
+<h1>Welcome Student 👋</h1>
+
+<p>
+You can view available trainings and enroll in courses from here.
+</p>
+<h2 class="section-title">Available Trainings</h2>
+
+<div class="course-grid">
+
+<div class="course-card">
+<h3>Web Development</h3>
+<p>Learn HTML, CSS and JavaScript basics.</p>
+<button onclick="enrollCourse('Web Development')">Enroll</button>
+
+</div>
+
+<div class="course-card">
+<h3>Python Programming</h3>
+<p>Start coding with Python.</p>
+<button onclick="enrollCourse('Python Programming')">Enroll</button>
+
+</div>
+
+<div class="course-card">
+<h3>Communication Skills</h3>
+<p>Improve speaking and presentation skills.</p>
+<button onclick="enrollCourse('Communication Skills')">Enroll</button>
+
+</div>
+
+</div>
+
+</div>
+<script>
+function logout(){
+window.location.href="login.html";
+}
+</script>
+<script>
+function enrollCourse(courseName){
+
+let courses = JSON.parse(localStorage.getItem("courses")) || [];
+
+courses.push(courseName);
+
+localStorage.setItem("courses", JSON.stringify(courses));
+
+alert("Enrolled Successfully!");
+}
+</script>
+
+
+</body>
+</html>
+

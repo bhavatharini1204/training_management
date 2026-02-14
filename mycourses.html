@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Courses</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-body">
+
+<nav class="navbar">
+<div>College TMS</div>
+
+<div class="nav-right">
+<a href="dashboard.html">Dashboard</a>
+<button onclick="logout()">Logout</button>
+</div>
+</nav>
+
+<div class="dashboard-container">
+
+<h2>My Enrolled Courses</h2>
+
+<ul id="courseList"></ul>
+
+</div>
+<script>
+
+function logout(){
+window.location.href="login.html";
+}
+
+/* LOAD COURSES */
+let courses = JSON.parse(localStorage.getItem("courses")) || [];
+
+let list = document.getElementById("courseList");
+
+courses.forEach(function(course){
+let li = document.createElement("li");
+li.textContent = course;
+list.appendChild(li);
+});
+
+</script>
+
+</body>
+</html>
